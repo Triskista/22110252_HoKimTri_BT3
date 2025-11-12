@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Users</title>
+  </head>
+  <body>
+    <h1>All Users</h1>
+    <div style="margin: 8px 0;">
+      <a href="/home" style="padding:6px 10px; background:#eee; border:1px solid #ccc; text-decoration:none;">Về trang chủ</a>
+      <a href="/crud" style="padding:6px 10px; background:#eee; border:1px solid #ccc; text-decoration:none;">Tạo người dùng</a>
+    </div>
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="border:1px solid #ccc; padding:6px; text-align:left;">Email</th>
+          <th style="border:1px solid #ccc; padding:6px; text-align:left;">First Name</th>
+          <th style="border:1px solid #ccc; padding:6px; text-align:left;">Last Name</th>
+          <th style="border:1px solid #ccc; padding:6px; text-align:left;">Address</th>
+          <th style="border:1px solid #ccc; padding:6px; text-align:left;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for(let i=0; i < datalist.length; i++) { %>
+        <tr>
+          <td style="border:1px solid #ccc; padding:6px;"><%= datalist[i].email %></td>
+          <td style="border:1px solid #ccc; padding:6px;"><%= datalist[i].firstName %></td>
+          <td style="border:1px solid #ccc; padding:6px;"><%= datalist[i].lastName %></td>
+          <td style="border:1px solid #ccc; padding:6px;"><%= datalist[i].address %></td>
+          <td style="border:1px solid #ccc; padding:6px;">
+            <a href="/edit-crud?id=<%= datalist[i].id %>">Edit</a>
+             |
+            <a href="/delete-crud?id=<%= datalist[i].id %>">Delete</a>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </body>
+</html>
+
